@@ -1,106 +1,44 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>美国运费计算器</title>
   <style>
-    :root{--ink:#17212b;--muted:#687482;--line:#dfe7ec;--bg:#f4f7f8;--card:#fff;--green:#087f7d;--blue:#1677d2;--orange:#f18a2a}
+    :root{--ink:#17212b;--muted:#687482;--line:#dfe7ec;--green:#087f7d;--blue:#1677d2;--orange:#f18a2a}
     *{box-sizing:border-box} body{margin:0;background:linear-gradient(145deg,#e9f5f2,#f7f8fa 42%,#edf3f8);color:var(--ink);font-family:"Microsoft YaHei",system-ui,sans-serif;min-height:100vh}
-    .wrap{width:min(920px,calc(100% - 28px));margin:0 auto;padding:42px 0}
-    header{margin-bottom:24px}.eyebrow{color:var(--green);font-size:13px;font-weight:700;letter-spacing:2px}.title{font-size:clamp(28px,5vw,44px);margin:8px 0 7px;letter-spacing:-1px}.sub{color:var(--muted);margin:0;font-size:15px}
-    .panel{background:rgba(255,255,255,.92);border:1px solid rgba(255,255,255,.8);border-radius:22px;padding:22px;box-shadow:0 18px 50px rgba(34,65,75,.11)}
-    .input-row{display:grid;grid-template-columns:1fr auto;gap:12px}.input-box{display:flex;align-items:center;border:2px solid var(--green);border-radius:14px;padding:0 16px;background:#fff}.input-box:focus-within{box-shadow:0 0 0 4px rgba(8,127,125,.12)}
-    input{min-width:0;width:100%;height:58px;border:0;outline:0;font-size:25px;font-weight:700;background:transparent;color:var(--ink)}.unit{font-weight:700;color:var(--muted)}
-    button{border:0;border-radius:14px;background:var(--green);color:#fff;padding:0 28px;font-size:17px;font-weight:700;cursor:pointer}button:hover{filter:brightness(.95)}
-    .hint,.error{font-size:13px;margin:10px 2px 0;color:var(--muted)}.error{color:#c83b35;display:none}
-    .results{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}.quote{position:relative;background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;overflow:hidden}.quote.best{border-color:#79bdb8;box-shadow:0 8px 25px rgba(8,127,125,.10)}
-    .tag{position:absolute;right:0;top:0;background:var(--green);color:#fff;padding:6px 12px;border-radius:0 17px 0 12px;font-size:12px;font-weight:700;display:none}.best .tag{display:block}
-    .brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:18px}.dot{width:10px;height:10px;border-radius:50%;background:var(--blue)}.yun .dot{background:var(--green)}
-    .price{font-size:36px;font-weight:900;margin:17px 0 5px;font-variant-numeric:tabular-nums}.currency{font-size:16px;margin-right:4px}.detail{color:var(--muted);font-size:13px;line-height:1.75}.range{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);font-size:13px}
-    .saving{margin-top:16px;border-radius:14px;padding:13px 16px;background:#e9f5f2;color:#086b69;font-weight:700;text-align:center;display:none}
-    details{margin-top:18px;color:var(--muted);font-size:13px}summary{cursor:pointer;font-weight:700;color:#52606d}.notes{line-height:1.8;margin:9px 0 0;padding-left:20px}
-    footer{text-align:center;color:#84909b;font-size:12px;margin-top:18px}
-    @media(max-width:620px){.wrap{padding:25px 0}.panel{padding:16px}.input-row{grid-template-columns:1fr}button{height:52px}.results{grid-template-columns:1fr}.price{font-size:32px}}
+    .wrap{width:min(1080px,calc(100% - 28px));margin:0 auto;padding:42px 0} header{margin-bottom:24px}.eyebrow{color:var(--green);font-size:13px;font-weight:700;letter-spacing:2px}.title{font-size:clamp(28px,5vw,44px);margin:8px 0 7px;letter-spacing:-1px}.sub{color:var(--muted);margin:0;font-size:15px}
+    .panel{background:rgba(255,255,255,.92);border:1px solid rgba(255,255,255,.8);border-radius:22px;padding:22px;box-shadow:0 18px 50px rgba(34,65,75,.11)}.input-row{display:grid;grid-template-columns:1fr auto;gap:12px}.input-box{display:flex;align-items:center;border:2px solid var(--green);border-radius:14px;padding:0 16px;background:#fff}.input-box:focus-within{box-shadow:0 0 0 4px rgba(8,127,125,.12)}
+    input{min-width:0;width:100%;height:58px;border:0;outline:0;font-size:25px;font-weight:700;background:transparent;color:var(--ink)}.unit{font-weight:700;color:var(--muted)}button{border:0;border-radius:14px;background:var(--green);color:#fff;padding:0 28px;font-size:17px;font-weight:700;cursor:pointer}button:hover{filter:brightness(.95)}
+    .hint,.error{font-size:13px;margin:10px 2px 0;color:var(--muted)}.error{color:#c83b35;display:none}.results{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}.quote{position:relative;background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;overflow:hidden}.quote.best{border-color:#79bdb8;box-shadow:0 8px 25px rgba(8,127,125,.10)}
+    .tag{position:absolute;right:0;top:0;background:var(--green);color:#fff;padding:6px 12px;border-radius:0 17px 0 12px;font-size:12px;font-weight:700;display:none}.best .tag{display:block}.brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:18px;line-height:1.35}.dot{width:10px;height:10px;border-radius:50%;background:var(--blue);flex:0 0 auto}.yun .dot{background:var(--green)}.yun-select .dot{background:var(--orange)}
+    .price{font-size:34px;font-weight:900;margin:17px 0 5px;font-variant-numeric:tabular-nums}.currency{font-size:16px;margin-right:4px}.detail{color:var(--muted);font-size:13px;line-height:1.75}.range{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);font-size:13px;color:#394753}.saving{margin-top:16px;border-radius:14px;padding:13px 16px;background:#e9f5f2;color:#086b69;font-weight:700;text-align:center;display:none}
+    details{margin-top:18px;color:var(--muted);font-size:13px}summary{cursor:pointer;font-weight:700;color:#52606d}.notes{line-height:1.8;margin:9px 0 0;padding-left:20px}footer{text-align:center;color:#84909b;font-size:12px;margin-top:18px}@media(max-width:840px){.results{grid-template-columns:1fr 1fr}}@media(max-width:620px){.wrap{padding:25px 0}.panel{padding:16px}.input-row{grid-template-columns:1fr}button{height:52px}.results{grid-template-columns:1fr}.price{font-size:32px}}
   </style>
 </head>
 <body>
   <main class="wrap">
-    <header>
-      <div class="eyebrow">US SHIPPING</div>
-      <h1 class="title">美国运费计算器</h1>
-      <p class="sub">输入包裹克重，同时比较云途与 CNE 报价</p>
-    </header>
+    <header><div class="eyebrow">US SHIPPING</div><h1 class="title">美国运费计算器</h1><p class="sub">输入包裹克重，同时比较云途、云途精选与 CNE 报价</p></header>
     <section class="panel">
-      <div class="input-row">
-        <div class="input-box"><input id="grams" type="number" min="1" max="30000" step="1" inputmode="numeric" placeholder="例如：350" autofocus><span class="unit">克</span></div>
-        <button id="calc">计算运费</button>
-      </div>
-      <p class="hint">支持 1–30,000 克；CNE 最高支持 10,000 克</p>
-      <p class="error" id="error"></p>
+      <div class="input-row"><div class="input-box"><input id="grams" type="number" min="1" max="30000" step="1" inputmode="numeric" placeholder="例如：250" autofocus><span class="unit">克</span></div><button id="calc">计算运费</button></div>
+      <p class="hint">支持 1–30,000 克；CNE 最高支持 10,000 克。</p><p class="error" id="error"></p>
       <div class="results" id="results" hidden>
-        <article class="quote yun" id="yunCard">
-          <span class="tag">更划算</span><div class="brand"><i class="dot"></i>云途物流</div>
-          <div class="price" id="yunPrice"></div><div class="detail" id="yunDetail"></div><div class="range" id="yunRange"></div>
-        </article>
-        <article class="quote" id="cneCard">
-          <span class="tag">更划算</span><div class="brand"><i class="dot"></i>CNE 递一物流</div>
-          <div class="price" id="cnePrice"></div><div class="detail" id="cneDetail"></div><div class="range" id="cneRange"></div>
-        </article>
+        <article class="quote yun" id="yunCard"><span class="tag">更划算</span><div class="brand"><i class="dot"></i>云途全球专线挂号<br>特惠普货</div><div class="price" id="yunPrice"></div><div class="detail" id="yunDetail"></div><div class="range" id="yunRange"></div></article>
+        <article class="quote yun-select" id="yunSelectCard"><span class="tag">更划算</span><div class="brand"><i class="dot"></i>云途全球精选专线挂号<br>特惠普货</div><div class="price" id="yunSelectPrice"></div><div class="detail" id="yunSelectDetail"></div><div class="range" id="yunSelectRange"></div></article>
+        <article class="quote" id="cneCard"><span class="tag">更划算</span><div class="brand"><i class="dot"></i>CNE 递一物流<br>全球经济 HS</div><div class="price" id="cnePrice"></div><div class="detail" id="cneDetail"></div><div class="range" id="cneRange"></div></article>
       </div>
       <div class="saving" id="saving"></div>
-      <details>
-        <summary>计费说明与报价版本</summary>
-        <ul class="notes">
-          <li>运费 = 计费重量（kg）× 分段单价 + 每票挂号费/处理费。</li>
-          <li>云途最低计费重 0.03kg；当前表格未标注进位规则，暂按输入克重直接计算。</li>
-          <li>云途：全球专线挂号（特惠普货），报价生效时间 2026-07-07 09:00。</li>
-          <li>CNE：全球经济 HS；本工具仅使用图片中显示的美国报价。</li>
-          <li>页面结果为报价估算，最终费用以货代实际账单为准。</li>
-        </ul>
-      </details>
+      <details><summary>计费说明与报价版本</summary><ul class="notes"><li>运费 = 计费重量（kg）× 分段单价 + 每票挂号费 / 处理费。</li><li>云途全球专线挂号最低计费重 0.03kg；云途全球精选专线挂号最低计费重 0.05kg。</li><li>当前表格未标注进位制，暂按输入克重直接计算。</li><li>云途全球专线挂号（特惠普货）：产品代码 THPHR，报价生效时间 2026-07-07 09:00。</li><li>云途全球精选专线挂号（特惠普货）：产品代码 TDPHR，报价生效时间 2026-07-07 09:00。</li><li>CNE：全球经济 HS；本工具仅使用图片中显示的美国报价。</li><li>页面结果为报价估算，最终费用以货代实际账单为准。</li></ul></details>
     </section>
     <footer>所有金额单位：人民币（RMB）</footer>
   </main>
   <script>
-    const yunBands=[
-      [100,132,23,"0–100克"],[200,132,21,"101–200克"],[300,130,19,"201–300克"],
-      [450,129,19,"301–450克"],[700,128,19,"451–700克"],[2000,127,12,"701–2,000克"],
-      [30000,121,12,"2,001–30,000克"]
-    ];
-    const cneBands=[
-      [150,120,29,"1–150克"],[300,115,26,"151–300克"],[453,114,20,"301–453克"],
-      [700,106,22,"454–700克"],[1814,107,9,"701–1,814克"],[2000,97,9,"1,815–2,000克"],
-      [10000,95,9,"2,001–10,000克"]
-    ];
-    const $=id=>document.getElementById(id);
-    const money=n=>`<span class="currency">¥</span>${n.toFixed(2)}`;
-    function quote(g,bands,minKg=0){
-      const band=bands.find(x=>g<=x[0]); if(!band)return null;
-      const kg=Math.max(g/1000,minKg), total=kg*band[1]+band[2];
-      return {total,kg,rate:band[1],fee:band[2],range:band[3]};
-    }
-    function paint(prefix,q){
-      if(!q){$(prefix+"Price").innerHTML="暂不支持";$(prefix+"Detail").textContent="该重量超出此渠道报价范围";$(prefix+"Range").textContent="—";return}
-      $(prefix+"Price").innerHTML=money(q.total);
-      $(prefix+"Detail").innerHTML=`${q.kg.toFixed(3)} kg × ¥${q.rate}/kg ＋ ¥${q.fee}/票`;
-      $(prefix+"Range").textContent=`适用重量段：${q.range}`;
-    }
-    function calculate(){
-      const g=Number($("grams").value),err=$("error");
-      if(!Number.isFinite(g)||g<=0||g>30000){err.textContent="请输入 1–30,000 之间的克重。";err.style.display="block";$("results").hidden=true;$("saving").style.display="none";return}
-      err.style.display="none";const yun=quote(g,yunBands,.03),cne=quote(g,cneBands);
-      paint("yun",yun);paint("cne",cne);$("results").hidden=false;
-      $("yunCard").classList.remove("best");$("cneCard").classList.remove("best");
-      const saving=$("saving");
-      if(yun&&cne){
-        const best=yun.total<=cne.total?["yunCard","云途",cne.total-yun.total]:["cneCard","CNE",yun.total-cne.total];
-        $(best[0]).classList.add("best");saving.textContent=best[2]<.005? "两家报价相同":`${best[1]}便宜 ¥${best[2].toFixed(2)}`;saving.style.display="block";
-      }else if(yun){$("yunCard").classList.add("best");saving.textContent="该重量仅云途在报价范围内";saving.style.display="block"}
-    }
-    $("calc").addEventListener("click",calculate);
-    $("grams").addEventListener("keydown",e=>{if(e.key==="Enter")calculate()});
-    $("grams").addEventListener("input",()=>{if($("grams").value)calculate()});
+    const carriers=[{key:"yun",name:"云途全球专线挂号",minKg:.03,bands:[[100,132,23,"0 < W ≤ 0.1 kg"],[200,132,21,"0.1 < W ≤ 0.2 kg"],[300,130,19,"0.2 < W ≤ 0.3 kg"],[450,129,19,"0.3 < W ≤ 0.45 kg"],[700,128,19,"0.45 < W ≤ 0.7 kg"],[2000,127,12,"0.7 < W ≤ 2 kg"],[30000,121,12,"2 < W ≤ 30 kg"]]},{key:"yunSelect",name:"云途全球精选专线挂号",minKg:.05,bands:[[100,127,27,"0 < W ≤ 0.1 kg"],[200,124,26,"0.1 < W ≤ 0.2 kg"],[300,122,25,"0.2 < W ≤ 0.3 kg"],[450,122,25,"0.3 < W ≤ 0.45 kg"],[700,120,19,"0.45 < W ≤ 0.7 kg"],[4500,120,12,"0.7 < W ≤ 4.5 kg"],[30000,120,12,"4.5 < W ≤ 30 kg"]]},{key:"cne",name:"CNE 全球经济 HS",minKg:0,bands:[[150,120,29,"0–0.15 kg"],[300,115,26,"0.151–0.3 kg"],[453,114,20,"0.301–0.453 kg"],[700,106,22,"0.454–0.7 kg"],[1814,107,9,"0.701–1.814 kg"],[2000,97,9,"1.815–2 kg"],[10000,95,9,"2.001–10 kg"]]}];
+    const $=id=>document.getElementById(id);const money=n=>`<span class="currency">¥</span>${n.toFixed(2)}`;
+    function quote(g,c){const b=c.bands.find(x=>g<=x[0]);if(!b)return null;const kg=Math.max(g/1000,c.minKg);return{carrier:c,total:kg*b[1]+b[2],kg,rate:b[1],fee:b[2],range:b[3]}}
+    function paint(k,r){if(!r){$(k+"Price").innerHTML="暂不支持";$(k+"Detail").textContent="该重量超出此渠道报价范围";$(k+"Range").textContent="—";return}$(k+"Price").innerHTML=money(r.total);$(k+"Detail").innerHTML=`${r.kg.toFixed(3)} kg × ¥${r.rate}/kg + ¥${r.fee}/票`;$(k+"Range").textContent=`适用重量段：${r.range}`}
+    function calculate(){const g=Number($("grams").value),err=$("error");if(!Number.isFinite(g)||g<=0||g>30000){err.textContent="请输入 1–30,000 之间的克重。";err.style.display="block";$("results").hidden=true;$("saving").style.display="none";return}err.style.display="none";const rs=carriers.map(c=>quote(g,c));carriers.forEach((c,i)=>paint(c.key,rs[i]));$("results").hidden=false;carriers.forEach(c=>$(c.key+"Card").classList.remove("best"));const valid=rs.filter(Boolean).sort((a,b)=>a.total-b.total),saving=$("saving");if(!valid.length){saving.textContent="该重量暂无可用报价。";saving.style.display="block";return}const best=valid[0];$(best.carrier.key+"Card").classList.add("best");if(valid.length>1){const diff=valid[1].total-best.total;saving.textContent=diff<.005?"最低报价并列。":`${best.carrier.name} 最便宜，比第二名便宜 ¥${diff.toFixed(2)}`}else saving.textContent=`当前重量仅 ${best.carrier.name} 在报价范围内。`;saving.style.display="block"}
+    $("calc").addEventListener("click",calculate);$("grams").addEventListener("keydown",e=>{if(e.key==="Enter")calculate()});$("grams").addEventListener("input",()=>{if($("grams").value)calculate()});
   </script>
 </body>
 </html>
